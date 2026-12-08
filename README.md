@@ -59,8 +59,16 @@ checkpoint de segmentación compatible. Los modelos se pueden cambiar mediante:
 - `POC_DEVICE` (`auto`, `0` o `cpu`)
 - `POC_DATASET_ROOT`
 
-El fine-tuning condicional ya se ejecutó localmente con APPLE-MOTS en la RTX 3060.
-Para probar ese checkpoint en la API, desde `backend`:
+El fine-tuning descrito más abajo se ejecutó localmente con APPLE-MOTS en una
+RTX 3060. El checkpoint `best.pt` no está incluido en el repositorio. Para
+usar la aplicación recién clonada, deja `POC_YOLO_MODEL` sin definir: Ultralytics
+usará `yolo26n-seg.pt` y lo descargará si hace falta (se requiere acceso a
+internet la primera vez). El modelo SAM 2 también se descarga en su primer uso
+si no está en la caché local.
+
+El siguiente comando es opcional: solo funciona después de reproducir el
+entrenamiento indicado abajo o de obtener `best.pt` por separado y colocarlo en
+esa ruta. Desde `backend`:
 
 ```powershell
 $env:POC_YOLO_MODEL = (Resolve-Path '..\.poc\training-runs\apple-mots-yolo26n-seg\weights\best.pt').Path
@@ -69,9 +77,9 @@ $env:POC_DEVICE = '0'
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-El entrenamiento y la inferencia se ejecutan localmente con PyTorch/Ultralytics;
-no requieren ni consumen tokens de Copilot. La variable `POC_YOLO_MODEL` permite
-volver al checkpoint base o elegir otro modelo. YOLO-seg detecta y genera máscaras;
+El entrenamiento y la inferencia se ejecutan localmente con PyTorch/Ultralytics.
+La variable `POC_YOLO_MODEL` permite seleccionar el checkpoint ajustado, volver
+al checkpoint base o elegir otro modelo. YOLO-seg detecta y genera máscaras;
 ByteTrack asigna y mantiene IDs entre frames. El umbral YOLO y la configuración
 de ByteTrack se pueden ajustar por separado y quedan registrados por sesión.
 
@@ -84,6 +92,9 @@ continuidad de identidades. Los pesos permanecen congelados durante cada sesión
 Los informes comparativos locales están en
 `.poc\finetuned-validation-640-evaluation.json` y
 `.poc\finetuned-validation-960-evaluation.json`; no se incluyen en el repositorio.
+Por tanto, los resultados de la tabla son el registro del experimento realizado,
+no una evaluación que el nuevo clon pueda repetir sin obtener APPLE-MOTS y
+ejecutar sus propios comandos de evaluación.
 
 Para una detección existente, la caja YOLO sirve como prompt de SAM 2. En modo
 feedback también se puede añadir una manzana omitida: activa **Añadir objeto
@@ -151,10 +162,10 @@ para validación. Reservar `testing` para la evaluación final. Comparar tamaño
 de inferencia (por ejemplo, 640 y 960) en validación antes de fine-tuning, ya
 que los frutos pequeños pueden perderse al reducir la resolución.
 
-No ejecutar un fine-tuning si el problema medido es solo de asociación. Si los
-resultados confirman omisiones del detector, el fine-tuning offline se hará
-con particiones por secuencias completas y se comparará con el mismo protocolo;
-los pesos permanecerán congelados durante las sesiones interactivas.
+El experimento offline se justificó por las omisiones medidas del detector y se
+ejecutó con particiones por secuencias completas. Si se repite, debe compararse
+con el mismo protocolo; los pesos permanecen congelados durante las sesiones
+interactivas.
 
 El conversor crea un dataset YOLO-seg bajo `.poc`, reutiliza imágenes con
 hard links cuando es posible y genera etiquetas desde las máscaras APPLE-MOTS:
