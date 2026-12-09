@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1050" viewBox="0 0 1900 1050" role="img" aria-labelledby="title description">
+  <title id="title">BPMN 2.0 process: per-frame MOTS review and same-session feedback</title>
+  <desc id="description">BPMN process with system and operator lanes. A suspicious tracking event queues a short review segment. A parallel gateway lets the stream continue while the operator reviews; committed feedback starts validation and replay independently.</desc>
+  <defs>
+    <marker id="seqArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#334b64"/>
+    </marker>
+    <marker id="dataArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#71839a" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .title { font: 700 29px 'Segoe UI', Arial, sans-serif; fill: #16283d; }
+      .subtitle { font: 400 15px 'Segoe UI', Arial, sans-serif; fill: #54677b; }
+      .pool { fill: #ffffff; stroke: #314b65; stroke-width: 2; }
+      .lane { fill: #ffffff; stroke: #8798aa; stroke-width: 1.3; }
+      .laneHuman { fill: #f9fbfe; stroke: #8798aa; stroke-width: 1.3; }
+      .task { fill: #ffffff; stroke: #315a7d; stroke-width: 1.7; }
+      .userTask { fill: #eef7f1; stroke: #4a8964; stroke-width: 1.7; }
+      .subprocess { fill: #edf3fa; stroke: #315a7d; stroke-width: 1.7; }
+      .gateway { fill: #fff8e7; stroke: #b3872e; stroke-width: 1.8; }
+      .startEvent { fill: #ffffff; stroke: #3f8c64; stroke-width: 2.2; }
+      .endEvent { fill: #ffffff; stroke: #a94c46; stroke-width: 4; }
+      .flow { fill: none; stroke: #334b64; stroke-width: 2; marker-end: url(#seqArrow); }
+      .dataAssoc { fill: none; stroke: #71839a; stroke-width: 1.5; stroke-dasharray: 4 4; marker-end: url(#dataArrow); }
+      .poolLabel { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #314b65; }
+      .taskLabel { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #203751; }
+      .gatewayLabel { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #6a501c; }
+      .flowLabel { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #334b64; }
+      .note { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #53677d; }
+      .dataStore { fill: #ffffff; stroke: #63788d; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect class="bg" width="1900" height="1050"/>
+  <text class="title" x="42" y="48">Proceso por frame | BPMN 2.0</text>
+  <text class="subtitle" x="42" y="76">La revisión humana es asíncrona: el stream continúa y el feedback comprometido inicia su propio flujo</text>
+  <text class="note" x="42" y="101">Simbología: XOR = rombo con X; paralelo = rombo con +; secuencia = flecha continua; asociación de datos = línea discontinua.</text>
+
+  <rect class="pool" x="40" y="135" width="1820" height="820"/>
+  <rect class="lane" x="40" y="135" width="1820" height="570"/>
+  <rect class="laneHuman" x="40" y="705" width="1820" height="250"/>
+  <line x1="108" y1="135" x2="108" y2="955" stroke="#314b65" stroke-width="1.5"/>
+  <text class="poolLabel" transform="translate(78 475) rotate(-90)" text-anchor="middle">Sistema MOTS</text>
+  <text class="poolLabel" transform="translate(78 830) rotate(-90)" text-anchor="middle">Usuario</text>
+
+  <circle class="startEvent" cx="145" cy="300" r="22"/>
+  <text class="taskLabel" x="145" y="344" text-anchor="middle">Stream abierto</text>
+
+  <rect class="task" x="190" y="260" width="150" height="82" rx="12"/>
+  <text class="taskLabel" x="265" y="293" text-anchor="middle">
+    <tspan x="265">Recibir</tspan><tspan x="265" dy="18">siguiente frame</tspan>
+  </text>
+
+  <rect class="task" x="375" y="260" width="170" height="82" rx="12"/>
+  <text class="taskLabel" x="460" y="291" text-anchor="middle">
+    <tspan x="460">Asignar contexto</tspan><tspan x="460" dy="18">de sesión/frame</tspan>
+  </text>
+
+  <rect class="task" x="580" y="260" width="190" height="82" rx="12"/>
+  <text class="taskLabel" x="675" y="291" text-anchor="middle">
+    <tspan x="675">Predecir MOTS</tspan><tspan x="675" dy="18">máscara + detección + ID</tspan>
+  </text>
+
+  <rect class="task" x="805" y="260" width="170" height="82" rx="12"/>
+  <text class="taskLabel" x="890" y="291" text-anchor="middle">
+    <tspan x="890">Detectar evento</tspan><tspan x="890" dy="18">y elegir tramo corto</tspan>
+  </text>
+
+  <polygon class="gateway" points="1020,270 1050,300 1020,330 990,300"/>
+  <path d="M1009 289 L1031 311 M1031 289 L1009 311" stroke="#8b6820" stroke-width="2"/>
+  <text class="gatewayLabel" x="1020" y="241" text-anchor="middle">¿consultar al usuario?</text>
+
+  <rect class="task" x="1260" y="235" width="245" height="125" rx="12"/>
+  <text class="taskLabel" x="1382" y="280" text-anchor="middle">
+    <tspan x="1382">Encolar ReviewQuery</tspan><tspan x="1382" dy="19">1 revisión activa</tspan><tspan x="1382" dy="19">+ cola acotada</tspan>
+  </text>
+
+  <polygon class="gateway" points="1540,275 1565,300 1540,325 1515,300"/>
+  <path d="M1540 288 V312 M1528 300 H1552" stroke="#8b6820" stroke-width="2"/>
+  <text class="gatewayLabel" x="1540" y="264" text-anchor="middle">bifurcar</text>
+
+  <rect class="task" x="1590" y="260" width="145" height="82" rx="12"/>
+  <text class="taskLabel" x="1662" y="291" text-anchor="middle">
+    <tspan x="1662">Publicar resultado</tspan><tspan x="1662" dy="18">(B4)</tspan>
+  </text>
+
+  <polygon class="gateway" points="1780,275 1805,300 1780,325 1755,300"/>
+  <path d="M1770 290 L1790 310 M1790 290 L1770 310" stroke="#8b6820" stroke-width="1.7"/>
+  <text class="gatewayLabel" x="1780" y="264" text-anchor="middle">¿siguiente frame?</text>
+
+  <circle class="endEvent" cx="1830" cy="420" r="20"/>
+  <text class="taskLabel" x="1830" y="458" text-anchor="middle">Fin</text>
+
+  <rect class="userTask" x="980" y="795" width="250" height="95" rx="12"/>
+  <circle cx="998" cy="812" r="7" fill="none" stroke="#4a8964" stroke-width="1.3"/>
+  <path d="M998 819 V831 M991 824 H1005 M998 831 L992 840 M998 831 L1004 840" stroke="#4a8964" stroke-width="1.3"/>
+  <text class="taskLabel" x="1105" y="833" text-anchor="middle">
+    <tspan x="1105">Revisar tramo corto</tspan><tspan x="1105" dy="19">confirmar / rechazar / corregir</tspan>
+  </text>
+  <text class="note" x="1105" y="872" text-anchor="middle">No detiene el procesamiento del stream</text>
+
+  <rect class="subprocess" x="1260" y="475" width="255" height="130" rx="12"/>
+  <text class="taskLabel" x="1387" y="510" text-anchor="middle">
+    <tspan x="1387">Feedback comprometido</tspan><tspan x="1387" dy="19">B5 valida; B6 replay</tspan><tspan x="1387" dy="19">B7 asíncrono; B8 opcional</tspan>
+  </text>
+  <rect x="1378" y="578" width="18" height="18" fill="#ffffff" stroke="#315a7d" stroke-width="1.2"/>
+  <path d="M1387 581 V593 M1381 587 H1393" stroke="#315a7d" stroke-width="1.4"/>
+  <text class="note" x="1387" y="626" text-anchor="middle">Detalle en los BPMN de feedback y propagación</text>
+
+  <circle class="endEvent" cx="1580" cy="540" r="18"/>
+  <text class="flowLabel" x="1580" y="573" text-anchor="middle">Fin feedback</text>
+
+  <path class="flow" d="M167 300 H190"/>
+  <path class="flow" d="M340 301 H375"/>
+  <path class="flow" d="M545 301 H580"/>
+  <path class="flow" d="M770 301 H805"/>
+  <path class="flow" d="M975 301 H990"/>
+
+  <path class="flow" d="M1050 300 H1110 V205 H1662 V260"/>
+  <text class="flowLabel" x="1115" y="198">No: continuar sin consulta</text>
+  <path class="flow" d="M1020 330 V400 H1382 V360"/>
+  <text class="flowLabel" x="1032" y="390">Sí: encolar</text>
+
+  <path class="flow" d="M1505 300 H1515"/>
+  <path class="flow" d="M1565 300 H1590"/>
+  <path class="flow" d="M1540 325 V842 H1230"/>
+  <text class="flowLabel" x="1550" y="700">En paralelo: revisión humana</text>
+  <path class="flow" d="M1230 842 H1250 V540 H1260"/>
+  <text class="flowLabel" x="1240" y="820">Feedback comprometido</text>
+  <path class="flow" d="M1515 540 H1562"/>
+  <path class="flow" d="M1735 301 H1755"/>
+  <path class="flow" d="M1780 325 V420 H1810"/>
+  <text class="flowLabel" x="1790" y="382">No</text>
+  <path class="flow" d="M1780 275 V190 H265 V260"/>
+  <text class="flowLabel" x="1688" y="181">Sí: recibir el siguiente frame</text>
+
+  <path class="dataStore" d="M690 535 C690 526 720 520 755 520 C790 520 820 526 820 535 V605 C820 614 790 620 755 620 C720 620 690 614 690 605 Z"/>
+  <ellipse cx="755" cy="535" rx="65" ry="15" fill="none" stroke="#63788d" stroke-width="1.5"/>
+  <text class="taskLabel" x="755" y="570" text-anchor="middle">Event log (B9)</text>
+  <text class="note" x="755" y="590" text-anchor="middle">acción, estado, versión</text>
+  <path class="dataAssoc" d="M1662 342 V455 H755 V520"/>
+  <path class="dataAssoc" d="M1260 555 H820"/>
+
+  <text class="note" x="125" y="925">Durante B6, B1 sigue recibiendo frames y los almacena; la asociación se reanuda al terminar el replay.</text>
+  <text class="note" x="112" y="980">La bifurcación permite seguir el stream mientras se revisa. B7 activa versiones validadas solo hacia frames futuros.</text>
+</svg>

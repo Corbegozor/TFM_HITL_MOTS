@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="920" viewBox="0 0 1700 920" role="img" aria-labelledby="title description">
+  <title id="title">BPMN 2.0 optional process: review propagated mask or identity candidates</title>
+  <desc id="description">Optional BPMN process in system and operator lanes. A validated correction generates a candidate of one selected type, mask or identity, for a defined frame range. The operator reviews and accepts or rejects each candidate; the system records provenance. Neither candidate type implies the other.</desc>
+  <defs>
+    <marker id="seqArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#334b64"/>
+    </marker>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .title { font: 700 28px 'Segoe UI', Arial, sans-serif; fill: #16283d; }
+      .subtitle { font: 400 15px 'Segoe UI', Arial, sans-serif; fill: #54677b; }
+      .pool { fill: #ffffff; stroke: #314b65; stroke-width: 2; }
+      .lane { fill: #ffffff; stroke: #8798aa; stroke-width: 1.3; }
+      .laneHuman { fill: #f9fbfe; stroke: #8798aa; stroke-width: 1.3; }
+      .task { fill: #ffffff; stroke: #315a7d; stroke-width: 1.7; }
+      .userTask { fill: #eef7f1; stroke: #4a8964; stroke-width: 1.7; }
+      .gateway { fill: #fff8e7; stroke: #b3872e; stroke-width: 1.8; }
+      .startEvent { fill: #ffffff; stroke: #3f8c64; stroke-width: 2.2; }
+      .endEvent { fill: #ffffff; stroke: #a94c46; stroke-width: 4; }
+      .flow { fill: none; stroke: #334b64; stroke-width: 2; marker-end: url(#seqArrow); }
+      .noteBox { fill: #fff0ee; stroke: #d88a7b; stroke-width: 1.3; }
+      .poolLabel { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #314b65; }
+      .taskLabel { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #203751; }
+      .gatewayLabel { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #6a501c; }
+      .flowLabel { font: 600 10px 'Segoe UI', Arial, sans-serif; fill: #334b64; }
+      .note { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #53677d; }
+    </style>
+  </defs>
+  <rect class="bg" width="1700" height="920"/>
+  <text class="title" x="42" y="48">Propagación revisada de máscara o identidad | BPMN 2.0 (opcional)</text>
+  <text class="subtitle" x="42" y="76">Cada tipo de candidato es una operación separada y requiere aprobación humana</text>
+  <text class="note" x="42" y="101">Simbología BPMN 2.0: eventos, tareas, tarea de usuario, compuertas XOR y flujos de secuencia etiquetados.</text>
+
+  <rect class="pool" x="40" y="135" width="1620" height="640"/>
+  <rect class="lane" x="40" y="135" width="1620" height="370"/>
+  <rect class="laneHuman" x="40" y="505" width="1620" height="270"/>
+  <line x1="108" y1="135" x2="108" y2="775" stroke="#314b65" stroke-width="1.5"/>
+  <text class="poolLabel" transform="translate(78 320) rotate(-90)" text-anchor="middle">Sistema MOTS</text>
+  <text class="poolLabel" transform="translate(78 640) rotate(-90)" text-anchor="middle">Usuario</text>
+
+  <circle class="startEvent" cx="145" cy="290" r="20"/>
+  <text class="taskLabel" x="145" y="328" text-anchor="middle">
+    <tspan x="145">Semilla</tspan><tspan x="145" dy="15">validada</tspan>
+  </text>
+
+  <rect class="task" x="190" y="250" width="175" height="82" rx="12"/>
+  <text class="taskLabel" x="277" y="279" text-anchor="middle">
+    <tspan x="277">Definir tipo y rango</tspan><tspan x="277" dy="18">de frames objetivo</tspan>
+  </text>
+
+  <rect class="task" x="405" y="250" width="195" height="82" rx="12"/>
+  <text class="taskLabel" x="502" y="279" text-anchor="middle">
+    <tspan x="502">Generar candidato</tspan><tspan x="502" dy="18">de máscara o identidad</tspan>
+  </text>
+
+  <rect class="userTask" x="645" y="590" width="220" height="90" rx="12"/>
+  <circle cx="663" cy="607" r="7" fill="none" stroke="#4a8964" stroke-width="1.3"/>
+  <path d="M663 614 V626 M656 619 H670 M663 626 L657 635 M663 626 L669 635" stroke="#4a8964" stroke-width="1.3"/>
+  <text class="taskLabel" x="755" y="626" text-anchor="middle">
+    <tspan x="755">Revisar candidato</tspan><tspan x="755" dy="18">con contexto temporal</tspan>
+  </text>
+
+  <polygon class="gateway" points="950,605 980,635 950,665 920,635"/>
+  <path d="M939 624 L961 646 M961 624 L939 646" stroke="#8b6820" stroke-width="2"/>
+  <text class="gatewayLabel" x="950" y="580" text-anchor="middle">¿aceptar candidato?</text>
+
+  <rect class="task" x="1030" y="535" width="205" height="78" rx="12"/>
+  <text class="taskLabel" x="1132" y="565" text-anchor="middle">
+    <tspan x="1132">Aplicar máscara o ID</tspan><tspan x="1132" dy="17">en frame objetivo</tspan>
+  </text>
+
+  <rect class="task" x="1030" y="665" width="205" height="78" rx="12"/>
+  <text class="taskLabel" x="1132" y="695" text-anchor="middle">
+    <tspan x="1132">Rechazar candidato</tspan><tspan x="1132" dy="17">conservar valor actual</tspan>
+  </text>
+
+  <polygon class="gateway" points="1320,605 1350,635 1320,665 1290,635"/>
+  <path d="M1309 624 L1331 646 M1331 624 L1309 646" stroke="#8b6820" stroke-width="2"/>
+  <text class="gatewayLabel" x="1320" y="580" text-anchor="middle">¿quedan candidatos?</text>
+
+  <rect class="task" x="1380" y="250" width="185" height="82" rx="12"/>
+  <text class="taskLabel" x="1472" y="279" text-anchor="middle">
+    <tspan x="1472">Registrar decisión</tspan><tspan x="1472" dy="18">y procedencia</tspan>
+  </text>
+
+  <circle class="endEvent" cx="1600" cy="290" r="20"/>
+  <text class="taskLabel" x="1600" y="328" text-anchor="middle">Fin</text>
+
+  <path class="flow" d="M165 290 H190"/>
+  <path class="flow" d="M365 291 H405"/>
+  <path class="flow" d="M600 291 H615 V635 H645"/>
+  <path class="flow" d="M865 635 H920"/>
+
+  <path class="flow" d="M980 635 H1005 V574 H1030"/>
+  <text class="flowLabel" x="986" y="620">Sí</text>
+  <path class="flow" d="M980 635 H1005 V704 H1030"/>
+  <text class="flowLabel" x="986" y="687">No</text>
+
+  <path class="flow" d="M1235 574 H1265 V635 H1290"/>
+  <path class="flow" d="M1235 704 H1265 V635 H1290"/>
+  <path class="flow" d="M1320 605 V390 H755 V590"/>
+  <text class="flowLabel" x="1180" y="380">Sí: siguiente candidato</text>
+  <path class="flow" d="M1350 635 H1370 V291 H1380"/>
+  <text class="flowLabel" x="1355" y="620">No: terminar revisión</text>
+  <path class="flow" d="M1565 291 H1580"/>
+
+  <rect class="noteBox" x="190" y="815" width="1375" height="62" rx="10"/>
+  <text class="taskLabel" x="215" y="841">Límite del proceso</text>
+  <text class="note" x="350" y="841">B8 propone máscara e identidad por separado; cada candidato requiere aprobación antes de aplicarse.</text>
+  <text class="note" x="350" y="861">La propagación de máscara no valida identidad. Método, ventana temporal y criterios por tipo quedan pendientes de evaluación.</text>
+</svg>

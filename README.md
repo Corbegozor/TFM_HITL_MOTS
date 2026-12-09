@@ -5,7 +5,9 @@ corregir la identidad de un track y segmentar la instancia revisada con SAM 2.
 La interfaz React/TypeScript se comunica con FastAPI mediante REST.
 El historial fechado de acciones y decisiones está en
 [docs/T3/POC_DECISION_LOG.md](docs/T3/POC_DECISION_LOG.md); la especificación
-saneada está en [docs/T3/POC_SPEC.md](docs/T3/POC_SPEC.md).
+saneada está en [docs/T3/POC_SPEC.md](docs/T3/POC_SPEC.md); el diseño de
+arquitectura objetivo y sus diagramas están en
+[docs/T3/T3_ARCHITECTURE_DESIGN_DRAFT.md](docs/T3/T3_ARCHITECTURE_DESIGN_DRAFT.md).
 
 ## Requisitos
 

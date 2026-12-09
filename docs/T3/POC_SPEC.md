@@ -98,3 +98,15 @@ El dataset, las imágenes y etiquetas generadas, informes, base de auditoría,
 salidas de entrenamiento y checkpoints permanecen en local en rutas ignoradas
 por Git. Revisa las licencias y condiciones de redistribución del dataset y de
 los modelos antes de utilizarlos.
+
+## Diseño de arquitectura relacionado
+
+El [diseño lógico de arquitectura y alternativas](./T3_ARCHITECTURE_DESIGN_DRAFT.md)
+describe una arquitectura objetivo más amplia que la POC implementada. En
+particular, el procesamiento de stream en vivo, el selector activo de frames,
+la cola de revisión, el replay de estado y las extensiones opcionales de
+aprendizaje en sesión y propagación son propuestas, no funcionalidades
+implementadas ni validadas por esta POC. La POC actual reproduce secuencias
+locales, usa YOLO-seg + ByteTrack y ofrece corrección interactiva del estado;
+el fine-tuning documentado se hizo offline. Los diagramas UML y BPMN enlazados
+desde el diseño son vistas conceptuales y no implican componentes desplegados.

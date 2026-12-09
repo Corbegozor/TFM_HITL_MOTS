@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title description">
+  <title id="title">UML 2.x component diagram for video MOTS with human feedback</title>
+  <desc id="description">Standard UML component view with an external video source, system boundary, processing and feedback components, optional propagation and model update, user actor, and named information flows.</desc>
+  <defs>
+    <marker id="infoArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#3b536d" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .title { font: 700 29px 'Segoe UI', Arial, sans-serif; fill: #16283d; }
+      .subtitle { font: 400 15px 'Segoe UI', Arial, sans-serif; fill: #54677b; }
+      .boundaryTitle { font: 700 17px 'Segoe UI', Arial, sans-serif; fill: #193550; }
+      .name { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #193550; }
+      .stereo { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #53677d; }
+      .body { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #354a60; }
+      .small { font: 400 10px 'Segoe UI', Arial, sans-serif; fill: #53677d; }
+      .flowLabel { font: 400 10px 'Segoe UI', Arial, sans-serif; fill: #344c65; }
+      .boundary { fill: #ffffff; fill-opacity: .38; stroke: #42627f; stroke-width: 2; }
+      .component { fill: #ffffff; stroke: #58738e; stroke-width: 1.6; }
+      .required { fill: #fff8e8; stroke: #c49233; stroke-width: 1.6; }
+      .optional { fill: #f8f5ff; stroke: #8976b2; stroke-width: 1.6; stroke-dasharray: 6 4; }
+      .flow { fill: none; stroke: #3b536d; stroke-width: 1.7; stroke-dasharray: 6 4; marker-end: url(#infoArrow); }
+      .feedbackFlow { fill: none; stroke: #2864a5; stroke-width: 2; stroke-dasharray: 6 4; marker-end: url(#infoArrow); }
+      .optionalFlow { fill: none; stroke: #8976b2; stroke-width: 1.7; stroke-dasharray: 6 4; marker-end: url(#infoArrow); }
+      .actor { fill: none; stroke: #31485f; stroke-width: 2; }
+      .note { fill: #fff8e8; stroke: #d7b45f; stroke-width: 1.2; }
+      .divider { stroke: #d7e0ea; stroke-width: 1; }
+    </style>
+    <g id="componentGlyph" stroke="#58738e" stroke-width="1.3" fill="#ffffff">
+      <path d="M5 4 H23 V20 H5 Z"/>
+      <path d="M0 8 H5 V12 H0 M0 15 H5 V19 H0"/>
+    </g>
+  </defs>
+  <rect class="bg" width="1800" height="1120"/>
+  <text class="title" x="42" y="48">Vista estructural | UML 2.x Component Diagram</text>
+  <text class="subtitle" x="42" y="76">Componentes, límite del sistema y flujos de información del bucle HITL en una sesión de vídeo</text>
+  <text class="small" x="42" y="100">B7 y B8 son extensiones opcionales de la arquitectura objetivo; sus algoritmos y parámetros siguen abiertos.</text>
+
+  <rect class="boundary" x="240" y="135" width="1400" height="900" rx="8"/>
+  <text class="boundaryTitle" x="260" y="165">«system» Video MOTS with human feedback</text>
+
+  <g transform="translate(24 246)">
+    <rect class="component" x="0" y="0" width="175" height="90" rx="3"/>
+    <use href="#componentGlyph" x="142" y="8"/>
+    <text class="stereo" x="87" y="29" text-anchor="middle">«external system»</text>
+    <text class="name" x="87" y="53" text-anchor="middle">Video stream source</text>
+    <text class="small" x="87" y="73" text-anchor="middle">source/capture out of scope</text>
+  </g>
+
+  <g transform="translate(1670 245)" class="actor">
+    <circle cx="32" cy="12" r="10"/>
+    <path d="M32 22 V57 M12 36 H52 M32 57 L15 82 M32 57 L49 82"/>
+    <text class="name" x="32" y="105" text-anchor="middle" stroke="none">Operator</text>
+  </g>
+
+  <g>
+    <rect class="component" x="280" y="205" width="260" height="132" rx="3"/>
+    <use href="#componentGlyph" x="503" y="213"/>
+    <text class="stereo" x="410" y="232" text-anchor="middle">«component» B1</text>
+    <text class="name" x="410" y="255" text-anchor="middle">Stream adapter</text>
+    <line class="divider" x1="292" y1="267" x2="528" y2="267"/>
+    <text class="body" x="300" y="289">Session, frame order, metadata</text>
+    <text class="body" x="300" y="312">Buffer new frames during replay</text>
+  </g>
+
+  <g>
+    <rect class="component" x="580" y="205" width="235" height="132" rx="3"/>
+    <use href="#componentGlyph" x="778" y="213"/>
+    <text class="stereo" x="697" y="232" text-anchor="middle">«component» B2a</text>
+    <text class="name" x="697" y="255" text-anchor="middle">Detection + segmentation</text>
+    <line class="divider" x1="592" y1="267" x2="803" y2="267"/>
+    <text class="body" x="600" y="289">Apple detections + instance masks</text>
+    <text class="body" x="600" y="312">Learned model version</text>
+  </g>
+
+  <g>
+    <rect class="component" x="845" y="205" width="235" height="132" rx="3"/>
+    <use href="#componentGlyph" x="1043" y="213"/>
+    <text class="stereo" x="962" y="232" text-anchor="middle">«component» B2b</text>
+    <text class="name" x="962" y="255" text-anchor="middle">Track association</text>
+    <line class="divider" x1="857" y1="267" x2="1068" y2="267"/>
+    <text class="body" x="865" y="289">Temporal links and track IDs</text>
+    <text class="body" x="865" y="312">State + association version</text>
+  </g>
+
+  <g>
+    <rect class="component" x="1110" y="205" width="235" height="132" rx="3"/>
+    <use href="#componentGlyph" x="1308" y="213"/>
+    <text class="stereo" x="1227" y="232" text-anchor="middle">«component» B3</text>
+    <text class="name" x="1227" y="255" text-anchor="middle">Tracking-event selector</text>
+    <line class="divider" x1="1122" y1="267" x2="1333" y2="267"/>
+    <text class="body" x="1130" y="289">Track breaks / ID anomalies</text>
+    <text class="body" x="1130" y="312">Short segment; bounded review queue</text>
+  </g>
+
+  <g>
+    <rect class="required" x="1375" y="205" width="235" height="132" rx="3"/>
+    <use href="#componentGlyph" x="1573" y="213"/>
+    <text class="stereo" x="1492" y="232" text-anchor="middle">«component» B4</text>
+    <text class="name" x="1492" y="255" text-anchor="middle">HITL review interface</text>
+    <line class="divider" x1="1387" y1="267" x2="1598" y2="267"/>
+    <text class="body" x="1395" y="289">Review a short frame segment</text>
+    <text class="body" x="1395" y="312">Confirm / reject / edit</text>
+  </g>
+
+  <g>
+    <rect class="component" x="1290" y="450" width="300" height="145" rx="3"/>
+    <use href="#componentGlyph" x="1553" y="458"/>
+    <text class="stereo" x="1440" y="477" text-anchor="middle">«component» B5</text>
+    <text class="name" x="1440" y="500" text-anchor="middle">Feedback validator/router</text>
+    <line class="divider" x1="1302" y1="512" x2="1578" y2="512"/>
+    <text class="body" x="1310" y="535">Check session/frame/prediction refs</text>
+    <text class="body" x="1310" y="558">Check revision and ID conflicts</text>
+    <text class="body" x="1310" y="581">Stale/ambiguous: request clarification</text>
+  </g>
+
+  <g>
+    <rect class="required" x="940" y="450" width="300" height="145" rx="3"/>
+    <use href="#componentGlyph" x="1203" y="458"/>
+    <text class="stereo" x="1090" y="477" text-anchor="middle">«component» B6</text>
+    <text class="name" x="1090" y="500" text-anchor="middle">Track-state repair</text>
+    <line class="divider" x1="952" y1="512" x2="1228" y2="512"/>
+    <text class="body" x="960" y="535">Replay from source to latest frame</text>
+    <text class="body" x="960" y="558">Recompute only affected components</text>
+    <text class="body" x="960" y="581">No weights changed in replay</text>
+  </g>
+
+  <g>
+    <rect class="optional" x="600" y="450" width="300" height="145" rx="3"/>
+    <use href="#componentGlyph" x="863" y="458"/>
+    <text class="stereo" x="750" y="477" text-anchor="middle">«component» B7 (optional target extension)</text>
+    <text class="name" x="750" y="500" text-anchor="middle">Async model-update service</text>
+    <line class="divider" x1="612" y1="512" x2="888" y2="512"/>
+    <text class="body" x="620" y="535">Separate mask and ID supervision</text>
+    <text class="body" x="620" y="558">Queue and update in batches</text>
+    <text class="body" x="620" y="581">Validate; activate for future frames</text>
+  </g>
+
+  <g>
+    <rect class="optional" x="280" y="450" width="280" height="145" rx="3"/>
+    <use href="#componentGlyph" x="523" y="458"/>
+    <text class="stereo" x="420" y="477" text-anchor="middle">«component» B8 (optional target extension)</text>
+    <text class="name" x="420" y="500" text-anchor="middle">Temporal propagation</text>
+    <line class="divider" x1="292" y1="512" x2="548" y2="512"/>
+    <text class="body" x="300" y="535">Propose mask and ID changes separately</text>
+    <text class="body" x="300" y="558">Human approval before application</text>
+    <text class="body" x="300" y="581">Preserve candidate provenance/status</text>
+  </g>
+
+  <g>
+    <rect class="component" x="900" y="785" width="400" height="150" rx="3"/>
+    <use href="#componentGlyph" x="1263" y="793"/>
+    <text class="stereo" x="1100" y="812" text-anchor="middle">«component» B9</text>
+    <text class="name" x="1100" y="835" text-anchor="middle">Event log &amp; evaluation</text>
+    <line class="divider" x1="912" y1="847" x2="1288" y2="847"/>
+    <text class="body" x="920" y="870">Record queries, corrections, approvals</text>
+    <text class="body" x="920" y="893">Trace state/model versions and latency</text>
+    <text class="body" x="920" y="916">Evaluate with GT where available</text>
+  </g>
+
+  <path class="flow" d="M199 291 L280 291"/>
+  <text class="flowLabel" x="208" y="280">frames + metadata</text>
+  <path class="flow" d="M540 278 L580 278"/>
+  <text class="flowLabel" x="545" y="349">FrameContext</text>
+  <path class="flow" d="M815 278 L845 278"/>
+  <text class="flowLabel" x="817" y="349">detections + masks</text>
+  <path class="flow" d="M1080 278 L1110 278"/>
+  <text class="flowLabel" x="907" y="349">MOTSFrameResult</text>
+  <path class="flow" d="M1345 278 L1375 278"/>
+  <text class="flowLabel" x="1233" y="349">ReviewQuery</text>
+  <path class="flow" d="M1610 278 L1670 278"/>
+  <text class="flowLabel" x="1614" y="349">review task</text>
+
+  <path class="feedbackFlow" d="M1492 337 L1492 450"/>
+  <text class="flowLabel" x="1504" y="398">UserFeedbackEvent</text>
+  <path class="feedbackFlow" d="M1290 522 L1240 522"/>
+  <text class="flowLabel" x="1245" y="510">validated correction</text>
+
+  <path class="feedbackFlow" d="M940 546 L925 546 L925 660 L962 660 L962 337"/>
+  <text class="flowLabel" x="915" y="650">updated track state</text>
+  <path class="optionalFlow" d="M1290 565 L1265 565 L1265 700 L750 700 L750 595"/>
+  <text class="flowLabel" x="1015" y="690">typed examples to async queue</text>
+  <path class="optionalFlow" d="M675 450 L675 390 L697 390 L697 337"/>
+  <text class="flowLabel" x="585" y="385">new segmenter version</text>
+  <path class="optionalFlow" d="M830 450 L830 415 L962 415 L962 337"/>
+  <text class="flowLabel" x="875" y="407">new association version</text>
+  <path class="optionalFlow" d="M890 595 L890 745 L980 745 L980 785"/>
+  <text class="flowLabel" x="895" y="735">update/version outcome</text>
+
+  <path class="optionalFlow" d="M940 485 L900 485"/>
+  <text class="flowLabel" x="900" y="474">seed + target</text>
+  <path class="optionalFlow" d="M560 522 L570 522 L570 365 L1492 365 L1492 337"/>
+  <text class="flowLabel" x="1000" y="356">mask/ID candidates for human review</text>
+
+  <path class="flow" d="M1440 595 L1440 745 L1220 745 L1220 785"/>
+  <text class="flowLabel" x="1290" y="735">feedback/application events</text>
+  <path class="flow" d="M1090 595 L1090 785"/>
+  <text class="flowLabel" x="1102" y="700">state/version/latency</text>
+
+  <rect class="note" x="280" y="970" width="1310" height="42" rx="6"/>
+  <text class="body" x="300" y="996">B4 presenta resultados; B9 solo registra y evalúa. El dron, la adquisición y la planificación de vuelo son externos.</text>
+</svg>

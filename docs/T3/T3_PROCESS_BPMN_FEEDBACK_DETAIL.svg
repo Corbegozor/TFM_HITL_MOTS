@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1950" height="1000" viewBox="0 0 1950 1000" role="img" aria-labelledby="title description">
+  <title id="title">BPMN 2.0 subprocess: validate feedback, replay state, and queue optional updates</title>
+  <desc id="description">Detailed process for committed feedback. B5 verifies that the correction refers to the result shown to the operator; normal stream progress is reconciled by B6 replay from the source frame through the latest processed frame. Optional B7 updates run asynchronously and affect future frames only. B8 propagation is a separate human-approved process.</desc>
+  <defs>
+    <marker id="seqArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#334b64"/>
+    </marker>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .title { font: 700 28px 'Segoe UI', Arial, sans-serif; fill: #16283d; }
+      .subtitle { font: 400 15px 'Segoe UI', Arial, sans-serif; fill: #54677b; }
+      .pool { fill: #ffffff; stroke: #314b65; stroke-width: 2; }
+      .lane { fill: #ffffff; stroke: #8798aa; stroke-width: 1.3; }
+      .laneHuman { fill: #f9fbfe; stroke: #8798aa; stroke-width: 1.3; }
+      .task { fill: #ffffff; stroke: #315a7d; stroke-width: 1.7; }
+      .userTask { fill: #eef7f1; stroke: #4a8964; stroke-width: 1.7; }
+      .optionalTask { fill: #f8f5ff; stroke: #8976b2; stroke-width: 1.7; }
+      .gateway { fill: #fff8e7; stroke: #b3872e; stroke-width: 1.8; }
+      .startEvent { fill: #ffffff; stroke: #3f8c64; stroke-width: 2.2; }
+      .endEvent { fill: #ffffff; stroke: #a94c46; stroke-width: 4; }
+      .flow { fill: none; stroke: #334b64; stroke-width: 2; marker-end: url(#seqArrow); }
+      .asyncAssoc { fill: none; stroke: #8976b2; stroke-width: 1.7; stroke-dasharray: 7 5; marker-end: url(#seqArrow); }
+      .poolLabel { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #314b65; }
+      .taskLabel { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #203751; }
+      .gatewayLabel { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #6a501c; }
+      .flowLabel { font: 600 10px 'Segoe UI', Arial, sans-serif; fill: #334b64; }
+      .note { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #53677d; }
+    </style>
+  </defs>
+  <rect class="bg" width="1950" height="1000"/>
+  <text class="title" x="42" y="48">Subproceso de feedback | BPMN 2.0</text>
+  <text class="subtitle" x="42" y="76">B5 comprueba la referencia mostrada; B6 repara mediante replay; B7, si se usa, no bloquea la sesión</text>
+  <text class="note" x="42" y="101">El avance normal del stream no invalida por sí solo el feedback: el replay reconcilia el estado hasta el último frame procesado.</text>
+
+  <rect class="pool" x="40" y="135" width="1870" height="790"/>
+  <rect class="lane" x="40" y="135" width="1870" height="555"/>
+  <rect class="laneHuman" x="40" y="690" width="1870" height="235"/>
+  <line x1="108" y1="135" x2="108" y2="925" stroke="#314b65" stroke-width="1.5"/>
+  <text class="poolLabel" transform="translate(78 425) rotate(-90)" text-anchor="middle">Sistema MOTS</text>
+  <text class="poolLabel" transform="translate(78 808) rotate(-90)" text-anchor="middle">Usuario</text>
+
+  <circle class="startEvent" cx="142" cy="285" r="20"/>
+  <text class="taskLabel" x="142" y="324" text-anchor="middle">Feedback</text>
+
+  <rect class="task" x="180" y="245" width="155" height="80" rx="12"/>
+  <text class="taskLabel" x="257" y="276" text-anchor="middle">
+    <tspan x="257">Recibir evento</tspan><tspan x="257" dy="17">committed</tspan>
+  </text>
+
+  <rect class="task" x="375" y="245" width="190" height="80" rx="12"/>
+  <text class="taskLabel" x="470" y="273" text-anchor="middle">
+    <tspan x="470">Validar sesión, frame y</tspan><tspan x="470" dy="17">resultado que vio la persona</tspan>
+  </text>
+
+  <polygon class="gateway" points="620,255 650,285 620,315 590,285"/>
+  <path d="M609 274 L631 296 M631 274 L609 296" stroke="#8b6820" stroke-width="2"/>
+  <text class="gatewayLabel" x="620" y="230" text-anchor="middle">¿fuente verificable?</text>
+
+  <rect class="task" x="690" y="245" width="180" height="80" rx="12"/>
+  <text class="taskLabel" x="780" y="273" text-anchor="middle">
+    <tspan x="780">Clasificar acción</tspan><tspan x="780" dy="17">y objetivo de feedback</tspan>
+  </text>
+
+  <polygon class="gateway" points="925,255 955,285 925,315 895,285"/>
+  <path d="M914 274 L936 296 M936 274 L914 296" stroke="#8b6820" stroke-width="2"/>
+  <text class="gatewayLabel" x="925" y="230" text-anchor="middle">¿hay corrección aplicable?</text>
+
+  <rect class="task" x="985" y="245" width="190" height="80" rx="12"/>
+  <text class="taskLabel" x="1080" y="273" text-anchor="middle">
+    <tspan x="1080">B6: replay origen→último</tspan><tspan x="1080" dy="17">recalcular lo afectado</tspan>
+  </text>
+
+  <polygon class="gateway" points="1230,255 1260,285 1230,315 1200,285"/>
+  <path d="M1219 274 L1241 296 M1241 274 L1219 296" stroke="#8b6820" stroke-width="2"/>
+  <text class="gatewayLabel" x="1230" y="230" text-anchor="middle">¿ejemplo elegible para B7?</text>
+
+  <rect class="optionalTask" x="1295" y="245" width="180" height="80" rx="12"/>
+  <text class="taskLabel" x="1385" y="273" text-anchor="middle">
+    <tspan x="1385">Encolar ejemplos</tspan><tspan x="1385" dy="17">tipados; no bloquear</tspan>
+  </text>
+
+  <rect class="task" x="1510" y="245" width="180" height="80" rx="12"/>
+  <text class="taskLabel" x="1600" y="273" text-anchor="middle">
+    <tspan x="1600">Registrar resultado</tspan><tspan x="1600" dy="17">y latencia (B9)</tspan>
+  </text>
+
+  <rect class="task" x="1720" y="245" width="130" height="80" rx="12"/>
+  <text class="taskLabel" x="1785" y="273" text-anchor="middle">
+    <tspan x="1785">Cerrar</tspan><tspan x="1785" dy="17">feedback</tspan>
+  </text>
+
+  <rect class="task" x="700" y="475" width="190" height="78" rx="12"/>
+  <text class="taskLabel" x="795" y="505" text-anchor="middle">
+    <tspan x="795">Registrar confirmación</tspan><tspan x="795" dy="17">o rechazo sin edición</tspan>
+  </text>
+  <circle class="endEvent" cx="950" cy="514" r="18"/>
+  <text class="flowLabel" x="950" y="548" text-anchor="middle">Fin: no-op</text>
+
+  <rect class="task" x="1000" y="475" width="200" height="78" rx="12"/>
+  <text class="taskLabel" x="1100" y="505" text-anchor="middle">
+    <tspan x="1100">Registrar B6</tspan><tspan x="1100" dy="17">sin cambiar pesos</tspan>
+  </text>
+  <rect class="task" x="300" y="475" width="230" height="78" rx="12"/>
+  <text class="taskLabel" x="415" y="505" text-anchor="middle">
+    <tspan x="415">Marcar no aplicable;</tspan><tspan x="415" dy="17">solicitar aclaración</tspan>
+  </text>
+
+  <rect class="userTask" x="300" y="765" width="250" height="90" rx="12"/>
+  <circle cx="318" cy="782" r="7" fill="none" stroke="#4a8964" stroke-width="1.3"/>
+  <path d="M318 789 V801 M311 794 H325 M318 801 L312 810 M318 801 L324 810" stroke="#4a8964" stroke-width="1.3"/>
+  <text class="taskLabel" x="425" y="803" text-anchor="middle">
+    <tspan x="425">Aclarar el objetivo</tspan><tspan x="425" dy="17">o descartar la acción</tspan>
+  </text>
+
+  <polygon class="gateway" points="620,780 650,810 620,840 590,810"/>
+  <path d="M609 799 L631 821 M631 799 L609 821" stroke="#8b6820" stroke-width="2"/>
+  <text class="gatewayLabel" x="620" y="760" text-anchor="middle">¿feedback aclarado?</text>
+  <circle class="endEvent" cx="710" cy="885" r="18"/>
+  <text class="flowLabel" x="710" y="917" text-anchor="middle">Fin: descartado</text>
+
+  <circle class="endEvent" cx="1880" cy="285" r="18"/>
+  <text class="taskLabel" x="1880" y="324" text-anchor="middle">Fin</text>
+
+  <rect class="optionalTask" x="1360" y="465" width="390" height="120" rx="12"/>
+  <text class="taskLabel" x="1555" y="492" text-anchor="middle">
+    <tspan x="1555">B7 | worker asíncrono (subproceso)</tspan>
+    <tspan x="1555" dy="18">Agrupar por ruta: segmentador o asociación aprendida</tspan>
+    <tspan x="1555" dy="18">Actualizar por lotes; validar y activar solo para futuros</tspan>
+    <tspan x="1555" dy="18">Fallo: registrar y conservar versión activa</tspan>
+  </text>
+  <rect x="1727" y="565" width="18" height="18" fill="#ffffff" stroke="#8976b2" stroke-width="1.2"/>
+  <path d="M1736 568 V580 M1730 574 H1742" stroke="#8976b2" stroke-width="1.4"/>
+
+  <path class="flow" d="M162 285 H180"/>
+  <path class="flow" d="M335 285 H375"/>
+  <path class="flow" d="M565 285 H590"/>
+  <path class="flow" d="M650 285 H690"/>
+  <path class="flow" d="M870 285 H895"/>
+  <path class="flow" d="M955 285 H985"/>
+  <path class="flow" d="M1175 285 H1200"/>
+  <path class="flow" d="M1260 285 H1295"/>
+  <path class="flow" d="M1475 285 H1510"/>
+  <path class="flow" d="M1690 285 H1720"/>
+  <path class="flow" d="M1850 285 H1862"/>
+
+  <path class="flow" d="M620 315 V514 H530"/>
+  <text class="flowLabel" x="630" y="352">No</text>
+  <path class="flow" d="M415 553 V765"/>
+  <text class="flowLabel" x="425" y="650">Aclarar</text>
+  <path class="flow" d="M550 810 H590"/>
+  <path class="flow" d="M620 780 V625 H570 V285 H565"/>
+  <text class="flowLabel" x="626" y="660">Sí: revalidar</text>
+  <path class="flow" d="M620 840 V867 H692"/>
+  <text class="flowLabel" x="630" y="862">No: descartar</text>
+
+  <path class="flow" d="M925 315 V514 H890"/>
+  <text class="flowLabel" x="935" y="352">No</text>
+  <path class="flow" d="M890 514 H932"/>
+
+  <path class="flow" d="M1230 315 V514 H1200"/>
+  <text class="flowLabel" x="1240" y="352">No</text>
+  <path class="flow" d="M1200 514 H1250 V400 H1600 V325"/>
+
+  <text class="flowLabel" x="1265" y="270">Sí</text>
+  <text class="flowLabel" x="960" y="270">Sí</text>
+  <text class="flowLabel" x="655" y="270">Sí</text>
+
+  <path class="asyncAssoc" d="M1385 325 V405 H1555 V465"/>
+
+  <text class="note" x="125" y="895">B6 reutiliza resultados guardados: una corrección de ID recalcula asociación; máscara/detección actualiza el dato afectado y recalcula asociación.</text>
+  <text class="note" x="125" y="913">Durante el replay, B1 recibe y almacena frames nuevos; B2b pausa la asociación hasta ponerse al día. B7 no repite este replay.</text>
+  <text class="note" x="125" y="943">B8 es otro proceso: propone máscara e identidad por separado y exige aprobación humana antes de aplicar cada candidato.</text>
+</svg>
